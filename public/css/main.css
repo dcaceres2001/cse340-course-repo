@@ -558,6 +558,57 @@ button[type="submit"]:hover {
     border-color: var(--color-primary);
     color: #ffffff;
 }
+
+/* ---------- Volunteering ---------- */
+.volunteer-box {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.volunteer-status {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.volunteer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.volunteer-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.volunteer-list li:first-child {
+    border-top: none;
+}
+
+.volunteer-meta {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.button-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.button-secondary:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
 /* ---------- Footer ---------- */
 footer {
     background-color: var(--color-primary);

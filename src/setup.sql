@@ -167,3 +167,10 @@ CREATE TABLE users (
 	);
 
 
+--- creating volunteers table ---
+
+CREATE TABLE IF NOT EXISTS public.volunteers (
+    user_id INTEGER NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES public.projects(project_id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, project_id)
+);

@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
-
+import { addVolunteer, removeVolunteer, getVolunteerProjectsByUserId } from '../models/volunteers.js';
 
 
 const showUserRegistrationForm = (req, res) => {
@@ -78,11 +78,20 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
-    
+const showDashboard = async (req, res) => {
     const user = req.session.user;
-    res.render('dashboard', { title: 'Dashboard', name: user.name, email: user.email, role: user.role_name });
-}
+    const volunteerProjects = await getVolunteerProjectsByUserId(user.user_id);
+
+    res.render('dashboard', {
+        title: 'Dashboard',
+        name: user.name,
+        email: user.email,
+        role: user.role_name,
+        volunteerProjects
+    });
+};
+
+
 
 
 const requireRole = (role) => {
@@ -114,6 +123,36 @@ const showUsersPage = async (req, res) => {
 
 };
 
+const processVolunteer = async (req, res) => {
+    const projectId = req.params.id;
+
+    try {
+        await addVolunteer(req.session.user.user_id, projectId);
+        req.flash('success', 'You are now volunteering for this project.');
+    } catch (error) {
+        console.error('Error adding volunteer:', error);
+        req.flash('error', 'Could not sign you up. Please try again.');
+    }
+
+    res.redirect(`/project/${projectId}`);
+};
+
+const processRemoveVolunteer = async (req, res) => {
+    const projectId = req.params.id;
+
+    try {
+        await removeVolunteer(req.session.user.user_id, projectId);
+        req.flash('success', 'You are no longer volunteering for this project.');
+    } catch (error) {
+        console.error('Error removing volunteer:', error);
+        req.flash('error', 'Could not remove you. Please try again.');
+    }
+
+    // Go back to where the user came from
+    const returnTo = req.body.returnTo === 'dashboard' ? '/dashboard' : `/project/${projectId}`;
+    res.redirect(returnTo);
+};
+
     export {
         showUserRegistrationForm,
         processUserRegistrationForm,
@@ -123,7 +162,9 @@ const showUsersPage = async (req, res) => {
         requireLogin,
         showDashboard,
         requireRole, 
-        showUsersPage
+    showUsersPage,
+    processVolunteer,
+    processRemoveVolunteer
     };
     
     

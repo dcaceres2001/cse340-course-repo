@@ -34,7 +34,20 @@
                         <% }); %>
                 </ul>
                 <% } %>
-
+                <% if (isLoggedIn) { %>
+                    <div class="volunteer-box">
+                        <% if (isVolunteer) { %>
+                            <p class="volunteer-status">You are volunteering for this project.</p>
+                            <form action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                                <button type="submit" class="button-secondary">Remove me as a volunteer</button>
+                            </form>
+                            <% } else { %>
+                                <form action="/project/<%= project.project_id %>/volunteer" method="POST">
+                                    <button type="submit">Volunteer for this project</button>
+                                </form>
+                                <% } %>
+                    </div>
+                    <% } %>
 
                     <p class="project-org">
                         Organized by

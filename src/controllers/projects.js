@@ -4,6 +4,7 @@ import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { body, validationResult } from 'express-validator';
 import { updateProject } from '../models/projects.js';
+import { isVolunteering } from '../models/volunteers.js';
 
 
 const projectValidation = [
@@ -51,7 +52,10 @@ const showProjectDetailsPage = async (req, res, next) => {
     const categories = await getCategoriesByProjectId(projectId);
 
     const title = project.title;
-    res.render('project', { title, project, categories });
+    const user = req.session && req.session.user;
+    const isVolunteer = user ? await isVolunteering(user.user_id, projectId) : false;
+
+    res.render('project', { title, project, categories, isVolunteer });
 };
 
 const showNewProjectForm = async (req, res) => {
