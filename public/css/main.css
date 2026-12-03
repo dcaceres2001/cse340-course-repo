@@ -633,6 +633,49 @@ button.button-secondary:hover,
     gap: 0.75rem;
     margin-top: 1.25rem;
 }
+
+/* ---------- Password field ---------- */
+.password-field {
+    position: relative;
+    max-width: 480px;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 3rem;
+    /* room for the icon */
+}
+
+button.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    color: var(--color-muted);
+    background: transparent;
+    border: none;
+}
+
+button.password-toggle:hover {
+    background: transparent;
+    color: var(--color-primary);
+}
+
+.password-toggle .icon-hide {
+    display: none;
+}
+
+.password-toggle.is-visible .icon-show {
+    display: none;
+}
+
+.password-toggle.is-visible .icon-hide {
+    display: block;
+}
 /* ---------- Footer ---------- */
 footer {
     background-color: var(--color-primary);
